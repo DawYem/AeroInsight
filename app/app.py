@@ -8,8 +8,13 @@ st.write("Enter flight details to predict disruption risk")
 
 # Load model
 model_path = Path(__file__).resolve().parents[1] / "model" / "model.pkl"
-with open(model_path, "rb") as f:
-    model = pickle.load(f)
+try:
+    with open(model_path, "rb") as f:
+        model = pickle.load(f)
+except Exception as exc:
+    st.error("Could not load model/model.pkl. Check that scikit-learn is installed and version-compatible with the trained model.")
+    st.exception(exc)
+    st.stop()
 
 # Inputs
 month = st.number_input("Month", 1, 12, 1)
